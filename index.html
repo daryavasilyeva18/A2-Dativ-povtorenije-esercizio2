@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lezione 1 (paragrafo 1.2) — L'espressione dell'età</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-color: #1f2937;
+      --muted-color: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #d1d5db;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #15803d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #b91c1c;
+    }
+
+    html {
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 2.1;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-color);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: #f3f4f6;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .score-badge {
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      background: #eff6ff;
+      color: var(--primary);
+      border-radius: 0.4rem;
+      border: 1px solid #bfdbfe;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin: 0 0 1.25rem;
+      line-height: 1.4;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    ol.task-list {
+      margin: 0;
+      padding-left: 1.4rem;
+    }
+
+    ol.task-list li {
+      margin-bottom: 0.85rem;
+      overflow-wrap: break-word;
+    }
+
+    .blank-wrapper {
+      display: inline;
+    }
+
+    select.blank {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.15rem 0.45rem;
+      border: 1.5px solid #9ca3af;
+      border-radius: 0.35rem;
+      background-color: #ffffff;
+      color: var(--text-color);
+      cursor: pointer;
+      max-width: 100%;
+      vertical-align: baseline;
+    }
+
+    select.blank:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    select.blank.is-correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    select.blank.is-wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+      font-weight: 600;
+    }
+
+    .status-mark {
+      font-weight: 700;
+      margin-left: 0.2rem;
+      margin-right: 0.2rem;
+    }
+
+    .status-mark.ok {
+      color: var(--correct-text);
+    }
+
+    .status-mark.err {
+      color: var(--wrong-text);
+    }
+
+    .hint {
+      color: var(--text-color);
+      font-style: normal;
+      margin-left: 0.15rem;
+    }
+
+    .card-footer {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      select.blank {
+        width: 100%;
+        display: block;
+        margin: 0.25rem 0;
+      }
+      .hint {
+        display: inline-block;
+        margin-bottom: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">Lezione 1 (1.2) — L'espressione dell'età</div>
+  <div class="controls">
+    <button type="button" onclick="changeFont(-2)" aria-label="Riduci carattere">A−</button>
+    <button type="button" onclick="changeFont(2)" aria-label="Ingrandisci carattere">A+</button>
+    <button type="button" class="primary" onclick="checkAll()">Verifica</button>
+    <button type="button" onclick="resetAll()">Azzera</button>
+    <span class="score-badge" id="total-score">Punteggio: 0 / 28</span>
+  </div>
+</header>
+
+<main>
+  <h1>Completa le frasi scegliendo tra le tre opzioni la forma corretta della parola indicata tra parentesi.</h1>
+
+  <section class="card">
+    <h2>Esercizio 2. L'espressione dell'età (paragrafo 1.2)</h2>
+    <ol class="task-list">
+      <li>
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Виктору">
+            <option value=""></option>
+            <option value="Виктор">Виктор</option>
+            <option value="Виктора">Виктора</option>
+            <option value="Виктору">Виктору</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Виктор)</span> 32
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="года">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>, а
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="его жене Анастасии">
+            <option value=""></option>
+            <option value="его жена Анастасия">его жена Анастасия</option>
+            <option value="его жену Анастасию">его жену Анастасию</option>
+            <option value="его жене Анастасии">его жене Анастасии</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(его жена Анастасия)</span> 27
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="лет">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>.
+      </li>
+      <li>
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Оксане">
+            <option value=""></option>
+            <option value="Оксана">Оксана</option>
+            <option value="Оксану">Оксану</option>
+            <option value="Оксане">Оксане</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Оксана)</span> 44
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="года">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>, а
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="её мужу">
+            <option value=""></option>
+            <option value="её муж">её муж</option>
+            <option value="её мужа">её мужа</option>
+            <option value="её мужу">её мужу</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(её муж)</span> 49
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="лет">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>.
+      </li>
+      <li>
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Моей бабушке">
+            <option value=""></option>
+            <option value="Моя бабушка">Моя бабушка</option>
+            <option value="Моей бабушке">Моей бабушке</option>
+            <option value="Мою бабушку">Мою бабушку</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Моя бабушка)</span> 68
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="лет">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>, а
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="моему дедушке">
+            <option value=""></option>
+            <option value="мой дедушка">мой дедушка</option>
+            <option value="моего дедушки">моего дедушки</option>
+            <option value="моему дедушке">моему дедушке</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(мой дедушка)</span> 71
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="год">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>.
+      </li>
+      <li>
+        Сколько
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="лет">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="твоим родителям">
+            <option value=""></option>
+            <option value="твои родители">твои родители</option>
+            <option value="твоих родителей">твоих родителей</option>
+            <option value="твоим родителям">твоим родителям</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(твои родители)</span>? —
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Моей маме">
+            <option value=""></option>
+            <option value="Моя мама">Моя мама</option>
+            <option value="Моей маме">Моей маме</option>
+            <option value="Мою маму">Мою маму</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Моя мама)</span> 45
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="лет">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>, а
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="моему папе">
+            <option value=""></option>
+            <option value="мой папа">мой папа</option>
+            <option value="моего папы">моего папы</option>
+            <option value="моему папе">моему папе</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(мой папа)</span> 51
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="год">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>.
+      </li>
+      <li>
+        Сколько
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="лет">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="твоей собаке">
+            <option value=""></option>
+            <option value="твоя собака">твоя собака</option>
+            <option value="твоей собаке">твоей собаке</option>
+            <option value="твою собаку">твою собаку</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(твоя собака)</span>? —
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Моей собаке">
+            <option value=""></option>
+            <option value="Моя собака">Моя собака</option>
+            <option value="Моей собаке">Моей собаке</option>
+            <option value="Мою собаку">Мою собаку</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Моя собака)</span> уже 13
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="лет">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>.
+      </li>
+      <li>
+        Сколько
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="лет">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="вашему коту">
+            <option value=""></option>
+            <option value="ваш кот">ваш кот</option>
+            <option value="вашего кота">вашего кота</option>
+            <option value="вашему коту">вашему коту</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(ваш кот)</span>? —
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Нашему коту">
+            <option value=""></option>
+            <option value="Наш кот">Наш кот</option>
+            <option value="Нашего кота">Нашего кота</option>
+            <option value="Нашему коту">Нашему коту</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Наш кот)</span> только 3
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="года">
+            <option value=""></option>
+            <option value="год">год</option>
+            <option value="года">года</option>
+            <option value="лет">лет</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(год)</span>.
+      </li>
+      <li>
+        Мэрилин Монро получила премию «Золотой глобус», когда
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="ей">
+            <option value=""></option>
+            <option value="её">её</option>
+            <option value="ей">ей</option>
+            <option value="она">она</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(она)</span> было 33. Через три года она умерла.
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Актрисе">
+            <option value=""></option>
+            <option value="Актриса">Актриса</option>
+            <option value="Актрису">Актрису</option>
+            <option value="Актрисе">Актрисе</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Актриса)</span> тогда было 36.
+      </li>
+      <li>
+        Моя мама окончила университет и написала диссертацию, когда
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="ей">
+            <option value=""></option>
+            <option value="её">её</option>
+            <option value="ей">ей</option>
+            <option value="она">она</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(она)</span> было 55.
+      </li>
+    </ol>
+    <div class="card-footer">
+      <button type="button" class="primary" onclick="checkAll()">Verifica risposte</button>
+      <button type="button" onclick="resetAll()">Azzera</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  let currentFontSize = 18;
+
+  function changeFont(delta) {
+    currentFontSize = Math.min(32, Math.max(14, currentFontSize + delta));
+    document.documentElement.style.fontSize = currentFontSize + 'px';
+  }
+
+  function checkAll() {
+    const selects = document.querySelectorAll('select.blank');
+    let correct = 0;
+
+    selects.forEach(sel => {
+      const expected = sel.getAttribute('data-answer');
+      const mark = sel.nextElementSibling;
+      sel.classList.remove('is-correct', 'is-wrong');
+
+      if (sel.value === expected) {
+        sel.classList.add('is-correct');
+        mark.textContent = '✓';
+        mark.className = 'status-mark ok';
+        correct++;
+      } else {
+        sel.classList.add('is-wrong');
+        mark.textContent = '✗';
+        mark.className = 'status-mark err';
+      }
+    });
+
+    document.getElementById('total-score').textContent = `Punteggio: ${correct} / ${selects.length}`;
+  }
+
+  function resetAll() {
+    const selects = document.querySelectorAll('select.blank');
+    selects.forEach(sel => {
+      sel.value = '';
+      sel.classList.remove('is-correct', 'is-wrong');
+      const mark = sel.nextElementSibling;
+      mark.textContent = '';
+      mark.className = 'status-mark';
+    });
+    document.getElementById('total-score').textContent = `Punteggio: 0 / ${selects.length}`;
+  }
+</script>
+
+</body>
+</html>
